@@ -1,0 +1,1083 @@
+{
+  "id": "ce8a3bb2-934b-44c4-81f1-55108449d4ca",
+  "revision": 0,
+  "last_node_id": 626,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 451,
+      "type": "UNETLoader",
+      "pos": [
+        50,
+        380
+      ],
+      "size": [
+        370,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_2.1_bf16.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_2.1_bf16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 453,
+      "type": "CLIPLoader",
+      "pos": [
+        50,
+        570
+      ],
+      "size": [
+        370,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_8b_bf16.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_bf16.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    {
+      "id": 454,
+      "type": "VAELoader",
+      "pos": [
+        50,
+        1260
+      ],
+      "size": [
+        370,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            4,
+            14
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+    },
+    {
+      "id": 456,
+      "type": "EmptyLatentImage",
+      "pos": [
+        525,
+        110
+      ],
+      "size": [
+        350,
+        106
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 1
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        2496,
+        1664,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 2496,
+        "height": 1664,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 457,
+      "type": "VAEDecode",
+      "pos": [
+        1870,
+        720
+      ],
+      "size": [
+        335,
+        46
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 3
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": 458,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1870,
+        370
+      ],
+      "size": [
+        335,
+        106
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 5
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 6
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 7
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 8
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 469,
+      "type": "Qwen21HybridKVCache",
+      "pos": [
+        525,
+        380
+      ],
+      "size": [
+        350,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Qwen21HybridKVCache"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "widgets_values": [
+        24
+      ],
+      "widgets_values_named": {
+        "gpu_blocks": 24
+      }
+    },
+    {
+      "id": 484,
+      "type": "VAEDeGrid",
+      "pos": [
+        1870,
+        950
+      ],
+      "size": [
+        335,
+        198
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDeGrid"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "removed_grid",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        true,
+        "auto",
+        0.02,
+        true,
+        10,
+        "4x zoom"
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "mode": "auto",
+        "limit": 0.02,
+        "skip_when_clean": true,
+        "grid_gain": 10,
+        "grid_view": "4x zoom"
+      }
+    },
+    {
+      "id": 557,
+      "type": "Qwen21EncodePositive",
+      "pos": [
+        990,
+        800
+      ],
+      "size": [
+        360,
+        206
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Qwen21EncodePositive"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 13
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 12
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 14
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        1536
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "resolution": 1536
+      }
+    },
+    {
+      "id": 600,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        525,
+        1190
+      ],
+      "size": [
+        390,
+        268
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "Character sheet • Edit the prompt for your reference",
+      "widgets_values": [
+        "Composition: Clean 3:2 landscape layout on a warm off-white background with generous spacing. No frames, borders, dividers, text, labels, watermarks, or logos. Soft, even neutral studio lighting across all panels. Rendering style, line weight, texture, and shading must strictly match the reference image.\nLeft Column (20% width): 4 stacked, identically scaled and cropped head-and-shoulders portraits of the reference subject:\n1. Neutral: Relaxed brows, open eyes, closed mouth (identity anchor).\n2. Joy: Gentle closed-mouth smile, relaxed cheeks, open eyes (no strain/crinkles).\n3. Anger: Brows drawn down/inward, narrowed intense eyes, firmly pressed lips, tight jaw.\n4. Sorrow: Inner brows raised, heavy drooping eyelids, downturned mouth, relaxed jaw (distinct from anger).\nRight Row (80% width): 3 full-height, identically scaled figures of the reference subject in neutral relaxed stance: Front View, Clean Side Profile, and Back View. Soft oval floor shadows.\nConsistency & Constraints: Preserve exact identity, hair, facial features, garments, asymmetry, and accessories from the reference. Do not add, redesign, beautify, age, or extrapolate items based on lore/profession. No extra characters, shifting proportions, extra limbs, or style drift.\nPortray the same adult astronaut, fully dressed in an orange flight suit with matching patches, black boots, no helmet on the head, no props in the hands. Keep the same clothing in all seven views."
+      ],
+      "widgets_values_named": {
+        "value": "Composition: Clean 3:2 landscape layout on a warm off-white background with generous spacing. No frames, borders, dividers, text, labels, watermarks, or logos. Soft, even neutral studio lighting across all panels. Rendering style, line weight, texture, and shading must strictly match the reference image.\nLeft Column (20% width): 4 stacked, identically scaled and cropped head-and-shoulders portraits of the reference subject:\n1. Neutral: Relaxed brows, open eyes, closed mouth (identity anchor).\n2. Joy: Gentle closed-mouth smile, relaxed cheeks, open eyes (no strain/crinkles).\n3. Anger: Brows drawn down/inward, narrowed intense eyes, firmly pressed lips, tight jaw.\n4. Sorrow: Inner brows raised, heavy drooping eyelids, downturned mouth, relaxed jaw (distinct from anger).\nRight Row (80% width): 3 full-height, identically scaled figures of the reference subject in neutral relaxed stance: Front View, Clean Side Profile, and Back View. Soft oval floor shadows.\nConsistency & Constraints: Preserve exact identity, hair, facial features, garments, asymmetry, and accessories from the reference. Do not add, redesign, beautify, age, or extrapolate items based on lore/profession. No extra characters, shifting proportions, extra limbs, or style drift.\nPortray the same adult astronaut, fully dressed in an orange flight suit with matching patches, black boots, no helmet on the head, no props in the hands. Keep the same clothing in all seven views."
+      },
+      "color": "#24394a",
+      "bgcolor": "#1b2b38"
+    },
+    {
+      "id": 607,
+      "type": "LoadImage",
+      "pos": [
+        50,
+        790
+      ],
+      "size": [
+        370,
+        355
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Reference • 1 image",
+      "widgets_values": [
+        "q21_astronaut.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "q21_astronaut.png",
+        "upload": "image"
+      },
+      "color": "#24394a",
+      "bgcolor": "#1b2b38"
+    },
+    {
+      "id": 608,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        525,
+        790
+      ],
+      "size": [
+        350,
+        286
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        1536,
+        1536,
+        "lanczos",
+        "total_pixels",
+        "0, 0, 0",
+        "center",
+        8,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 1536,
+        "height": 1536,
+        "upscale_method": "lanczos",
+        "keep_proportion": "total_pixels",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 8,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 613,
+      "type": "ResolutionSelector",
+      "pos": [
+        50,
+        110
+      ],
+      "size": [
+        370,
+        150
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            1,
+            21
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            2,
+            22
+          ]
+        }
+      ],
+      "title": "Output • 4 MP",
+      "widgets_values": [
+        "3:2 (Photo)",
+        4,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "3:2 (Photo)",
+        "megapixels": 4,
+        "multiple": 32
+      },
+      "color": "#24394a",
+      "bgcolor": "#1b2b38"
+    },
+    {
+      "id": 614,
+      "type": "SaveImageAdvanced",
+      "pos": [
+        2330,
+        370
+      ],
+      "size": [
+        420,
+        535
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "Qwen21_AB/euler40",
+        "png",
+        "8-bit",
+        "sRGB",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Qwen21_AB/euler40",
+        "format": "png",
+        "format.bit_depth": "8-bit",
+        "format.input_color_space": "sRGB",
+        "format.channels": "auto"
+      }
+    },
+    {
+      "id": 622,
+      "type": "UniversalKernelFusion",
+      "pos": [
+        525,
+        570
+      ],
+      "size": [
+        350,
+        26
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UniversalKernelFusion"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 623,
+      "type": "BasicGuider",
+      "pos": [
+        1450,
+        810
+      ],
+      "size": [
+        318,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 19
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 624,
+      "type": "RandomNoise",
+      "pos": [
+        1450,
+        210
+      ],
+      "size": [
+        318,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        42,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 42,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 625,
+      "type": "Qwen21ReferenceSigmas",
+      "pos": [
+        990,
+        355
+      ],
+      "size": [
+        360,
+        106
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Qwen21ReferenceSigmas"
+      },
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 21
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Reference Sigmas • 40 steps",
+      "widgets_values": [
+        40,
+        2496,
+        1664
+      ],
+      "widgets_values_named": {
+        "steps": 40,
+        "width": 2496,
+        "height": 1664
+      },
+      "color": "#41402b",
+      "bgcolor": "#302f23"
+    },
+    {
+      "id": 626,
+      "type": "KSamplerSelect",
+      "pos": [
+        1450,
+        425
+      ],
+      "size": [
+        318,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Sampler • Euler",
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      },
+      "color": "#41402b",
+      "bgcolor": "#302f23"
+    }
+  ],
+  "links": [
+    [
+      1,
+      613,
+      0,
+      456,
+      0,
+      "INT"
+    ],
+    [
+      2,
+      613,
+      1,
+      456,
+      1,
+      "INT"
+    ],
+    [
+      3,
+      458,
+      0,
+      457,
+      0,
+      "LATENT"
+    ],
+    [
+      4,
+      454,
+      0,
+      457,
+      1,
+      "VAE"
+    ],
+    [
+      5,
+      624,
+      0,
+      458,
+      0,
+      "NOISE"
+    ],
+    [
+      6,
+      623,
+      0,
+      458,
+      1,
+      "GUIDER"
+    ],
+    [
+      7,
+      626,
+      0,
+      458,
+      2,
+      "SAMPLER"
+    ],
+    [
+      8,
+      625,
+      0,
+      458,
+      3,
+      "SIGMAS"
+    ],
+    [
+      9,
+      456,
+      0,
+      458,
+      4,
+      "LATENT"
+    ],
+    [
+      10,
+      451,
+      0,
+      469,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      457,
+      0,
+      484,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      453,
+      0,
+      557,
+      0,
+      "CLIP"
+    ],
+    [
+      12,
+      600,
+      0,
+      557,
+      1,
+      "STRING"
+    ],
+    [
+      14,
+      454,
+      0,
+      557,
+      2,
+      "VAE"
+    ],
+    [
+      15,
+      608,
+      0,
+      557,
+      4,
+      "IMAGE"
+    ],
+    [
+      16,
+      607,
+      0,
+      608,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      484,
+      0,
+      614,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      469,
+      0,
+      622,
+      0,
+      "MODEL"
+    ],
+    [
+      19,
+      622,
+      0,
+      623,
+      0,
+      "MODEL"
+    ],
+    [
+      20,
+      557,
+      0,
+      623,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      613,
+      0,
+      625,
+      0,
+      "INT"
+    ],
+    [
+      22,
+      613,
+      1,
+      625,
+      1,
+      "INT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.64,
+      "offset": [
+        96,
+        75
+      ]
+    },
+    "frontendVersion": "1.62.3"
+  },
+  "version": 0.4
+}
